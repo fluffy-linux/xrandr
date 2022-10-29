@@ -429,19 +429,6 @@ static const char *connection[3] = {
     "disconnected",
     "unknown connection"};
 
-#define OUTPUT_NAME 1
-
-#define CRTC_OFF    2
-#define CRTC_UNSET  3
-#define CRTC_INDEX  0x40000000
-
-#define MODE_NAME   1
-#define MODE_OFF    2
-#define MODE_UNSET  3
-#define MODE_PREF   4
-
-#define POS_UNSET   -1
-
 static output_t	*all_outputs = NULL;
 static output_t	**all_outputs_tail = &all_outputs;
 static crtc_t	*crtcs;
