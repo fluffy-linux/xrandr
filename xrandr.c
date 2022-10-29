@@ -263,10 +263,6 @@ typedef enum _relation {
 } relation_t;
 
 typedef struct {
-    int	    x, y, width, height;
-} rectangle_t;
-
-typedef struct {
     int	    x1, y1, x2, y2;
 } box_t;
 
