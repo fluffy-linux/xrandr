@@ -2777,7 +2777,7 @@ main (int argc, char **argv)
 	    if (++i >= argc) argerr("%s requires an argument\n", argv[i-1]);
 
 	    filter_type = -1;
-	    for (int t = 0; t < sizeof(filter_names) / sizeof(filter_names[0]); t++)
+	    for (size_t t = 0; t < sizeof(filter_names) / sizeof(filter_names[0]); t++)
 	    {
 		if (!strcmp(filter_names[t], argv[i]))
 		{
