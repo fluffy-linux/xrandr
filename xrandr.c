@@ -2269,6 +2269,38 @@ check_strtod(char *s)
     return result;
 }
 
+static void *
+ctm_from_string(const char *str, int *returned_nitems)
+{
+    double ctm[9];
+    long *prop;
+    int i;
+
+    if (sscanf (str, "%lf,%lf,%lf,%lf,%lf,%lf,%lf,%lf,%lf",
+		&ctm[0],&ctm[1],&ctm[2],
+		&ctm[3],&ctm[4],&ctm[5],
+		&ctm[6],&ctm[7],&ctm[8]) != 9)
+	return NULL;
+
+    prop = malloc (2*9*sizeof(prop[0]));
+    if (!prop)
+	return NULL;
+
+    for (i = 0; i < 9; i++) {
+	unsigned long long tmp;
+
+	tmp = fabs (ctm[i]) * (1ULL << 32);
+	if (ctm[i] < 0.0)
+	    tmp |= 1ULL << 63;
+
+	prop[i*2+0] = tmp & 0xffffffff;
+	prop[i*2+1] = tmp >> 32;
+    }
+
+    *returned_nitems = 2*9;
+
+    return prop;
+}
 
 static void *
 property_values_from_string(const char *str, const Atom type, const int format,
@@ -2457,6 +2489,32 @@ print_guid(const unsigned char *prop)
 }
 
 static void
+print_ctm(const unsigned long *prop)
+{
+    printf("\t");
+    for (int i = 0; i < 9; i++)
+    {
+	unsigned long long tmp;
+	double c;
+
+	tmp = prop[2*i+1];
+	tmp <<= 32;
+	tmp |= prop[2*i+0];
+
+	c = (double)(tmp & ~(1ULL << 63)) / (1ULL << 32);
+	if (tmp & (1ULL << 63))
+	    c = -c;
+
+	printf("%f", c);
+	if (i == 2 || i == 5)
+	    printf("\n\t\t");
+	else if (i != 8)
+	    printf(" ");
+    }
+    printf("\n");
+}
+
+static void
 print_output_property(const char *atom_name,
                       int value_format,
                       Atom value_type,
@@ -2491,6 +2549,12 @@ print_output_property(const char *atom_name,
 	     value_type == XA_INTEGER && nitems == 16)
     {
 	print_guid (prop);
+	return;
+    }
+    else if (strcmp (atom_name, "CTM") == 0 && value_format == 32 &&
+	     value_type == XA_INTEGER && nitems == 9*2)
+    {
+	print_ctm ((unsigned long *)prop);
 	return;
     }
 
@@ -3359,6 +3423,7 @@ main (int argc, char **argv)
 	    for (output_prop_t *prop = output->props; prop; prop = prop->next)
 	    {
 		Atom		name = XInternAtom (dpy, prop->name, False);
+		char            *atom_name = XGetAtomName (dpy, name);
 		Atom		type;
 		int		format = 0;
 		unsigned char	*data, *malloced_data = NULL;
@@ -3386,8 +3451,12 @@ main (int argc, char **argv)
 		    format = actual_format;
 		}
 
-		malloced_data = property_values_from_string
-		    (prop->value, type, actual_format, &nelements);
+		if (strcmp (atom_name, "CTM") == 0 && type == XA_INTEGER && actual_format == 32)
+		    malloced_data = ctm_from_string (prop->value, &nelements);
+
+		if (!malloced_data)
+		    malloced_data = property_values_from_string (prop->value, type,
+								 actual_format, &nelements);
 
 		if (malloced_data)
 		{
