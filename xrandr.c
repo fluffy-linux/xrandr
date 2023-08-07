@@ -1686,8 +1686,8 @@ apply (void)
 	XGrabServer (dpy);
     
     /*
-     * Turn off any crtcs which are to be disabled or which are
-     * larger than the target size
+     * Turn off any crtcs which are to be disabled or which
+     * need to be updated
      */
     for (int c = 0; c < res->ncrtc; c++)
     {
@@ -1700,30 +1700,32 @@ apply (void)
 	
 	/* 
 	 * If this crtc is to be left enabled, make
-	 * sure the old size fits then new screen
+	 * sure the new geometry is unchanged and fits
 	 */
 	if (crtc->mode_info) 
 	{
 	    XRRModeInfo	*old_mode = find_mode_by_xid (crtc_info->mode);
-	    int x, y, w, h;
-	    box_t bounds;
+	    box_t cur, pending;
 
 	    if (!old_mode) 
 		panic (RRSetConfigFailed, crtc);
-	    
-	    /* old position and size information */
+
 	    mode_geometry (old_mode, crtc_info->rotation,
-			   &crtc->current_transform.transform,
-			   &bounds);
+			   &crtc->current_transform.transform, &cur);
+	    mode_geometry (crtc->mode_info, crtc_info->rotation,
+			   &crtc->pending_transform.transform, &pending);
 
-	    x = crtc_info->x + bounds.x1;
-	    y = crtc_info->y + bounds.y1;
-	    w = bounds.x2 - bounds.x1;
-	    h = bounds.y2 - bounds.y1;
+	    if (cur.x1 == pending.x1 && cur.x2 == pending.x2 &&
+	        cur.y1 == pending.y1 && cur.y2 == pending.y2) {
+		int x = crtc_info->x + cur.x1;
+		int y = crtc_info->y + cur.y1;
+		int w = cur.x2 - cur.x1;
+		int h = cur.y2 - cur.y1;
 
-	    /* if it fits, skip it */
-	    if (x + w <= fb_width && y + h <= fb_height) 
-		continue;
+		/* if it fits, skip it */
+		if (x + w <= fb_width && y + h <= fb_height)
+		    continue;
+	    }
 	    crtc->changing = True;
 	}
 	s = crtc_disable (crtc);
