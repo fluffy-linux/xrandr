@@ -2688,6 +2688,7 @@ main (int argc, char **argv)
     Bool	current = False;
     Bool	toggle_x = False;
     Bool	toggle_y = False;
+    int		xwl_op, xwl_ev, xwl_err;
 
     program_name = argv[0];
     for (int i = 1; i < argc; i++) {
@@ -3352,6 +3353,11 @@ main (int argc, char **argv)
     }
 
     root = RootWindow (dpy, screen);
+
+    if (XQueryExtension(dpy, "XWAYLAND", &xwl_op, &xwl_ev, &xwl_err))
+         fprintf(stderr,
+                 "WARNING: running xrandr against an Xwayland server. "
+                 "See the xrandr man page for details.\n");
 
     if (!XRRQueryExtension (dpy, &event_base, &error_base) ||
         !XRRQueryVersion (dpy, &major, &minor))

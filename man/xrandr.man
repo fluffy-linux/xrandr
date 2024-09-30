@@ -399,6 +399,15 @@ when the projector is slightly above the screen:
 .RS
 xrandr --fb 1024x768 --output VGA --transform 1.24,0.16,-124,0,1.24,0,0,0.000316,1
 .RE
+.SH "XWAYLAND"
+Xwayland is an X server that uses a Wayland Compositor as backend.
+Xwayland acts as translation layer between the X protocol and the Wayland
+protocol but does not have direct access to the hardware.
+With Xwayland rootless (the default with most Wayland compositors), RandR
+is emulated and only available read-only to report the current status and
+configuration of the outputs as exposed to X11 clients.
+As a result, it is not possible to change the configuration of the outputs
+using xrandr on a Wayland environment with Xwayland running rootless.
 .SH "SEE ALSO"
 Xrandr(__libmansuffix__), cvt(__appmansuffix__), xkeystone(__appmansuffix__), xbacklight(__appmansuffix__)
 .SH AUTHORS
