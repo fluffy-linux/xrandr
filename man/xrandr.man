@@ -21,7 +21,7 @@
 .\"
 .TH XRANDR __appmansuffix__ __vendorversion__
 .SH NAME
-xrandr \- primitive command line interface to RandR extension
+xrandr - adjust size, orientation, reflection of a screen (using RandR extension)
 .SH SYNOPSIS
 .nf
 \fBxrandr\fP \
@@ -84,7 +84,7 @@ xrandr \- primitive command line interface to RandR extension
 .B Xrandr
 is used to set the size, orientation, and/or reflection of the outputs for a
 screen.
-It can also set the screen size.
+It can also set the size of the overall screen.
 .PP
 If invoked without any option, it will dump the state of the outputs,
 showing the existing modes for each of them, with a \&'+' after the preferred
