@@ -101,7 +101,7 @@ Print out a summary of the usage and exit.
 .IP "\fB\-v\fP, \fB\-\-version"
 Print out the RandR version reported by the X server and exit.
 .IP \fB\-\-verbose\fP
-Causes xrandr to be more verbose. When used with \-q (or without other
+Causes xrandr to be more verbose. When used with \fB\-q\fP (or without other
 options), xrandr will display more information about the server state.
 Please note that the gamma and brightness information are only
 approximations of the complete color profile stored in the server.
@@ -184,11 +184,11 @@ The first four parameters specify the total panning area,
 the next four the pointer tracking area (which defaults to the same area).
 The last four parameters specify the border and default to 0.
 A width or height set to zero disables panning on the according axis.
-You typically have to set the screen size with \fI\-\-fb\fP simultaneously.
+You typically have to set the screen size with \fB\-\-fb\fP simultaneously.
 .IP "\fB\-\-transform\fP \fIa\fP,\fIb\fP,\fIc\fP,\fId\fP,\fIe\fP,\fIf\fP,\fIg\fP,\fIh\fP,\fIi\fP"
 Specifies a transformation matrix to apply on the output.
-A bilinear filter is selected automatically unless the \-\-filter parameter is
-also specified.
+A bilinear filter is selected automatically
+unless the \fB\-\-filter\fP parameter is also specified.
 The mathematical form corresponds to:
 .RS
 .RS
@@ -246,11 +246,11 @@ the \fIx\fP value will be used for both dimensions.
 Values larger than 1 lead to a compressed screen (screen dimension bigger
 than the dimension of the output mode), and values less than 1 lead to
 a zoom in on the output.
-This option is actually a shortcut version of the \fI\-\-transform\fP option.
+This option is actually a shortcut version of the \fB\-\-transform\fP option.
 .IP "\fB\-\-scale\-from\fP \fIw\fPx\fIh\fP"
 Specifies the size in pixels of the area of the framebuffer to be displayed on
 this output.
-This option is actually a shortcut version of the \fI\-\-transform\fP option.
+This option is actually a shortcut version of the \fB\-\-transform\fP option.
 .IP \fB\-\-primary\fP
 Set the output as primary.
 It will be sorted first in Xinerama and RANDR geometry requests.
@@ -260,7 +260,7 @@ or newer.
 .IP "\fB\-\-prop\fP, \fB\-\-properties\fP"
 This option causes xrandr to display the contents of properties for each
 output.
-\-\-verbose also enables \-\-prop.
+\fB\-\-verbose\fP also enables \fB\-\-prop\fP.
 .IP "\fB\-\-fb\fP \fIwidth\fPx\fIheight\fP"
 Reconfigures the screen to the specified size.
 All configured monitors must fit within this size.
@@ -324,7 +324,7 @@ For disconnected but enabled outputs, this will disable them.
 This selects a mode.
 Use either the name or the XID for \fImode\fP.
 .IP "\fB\-\-preferred\fP"
-This selects the same mode as \-\-auto,
+This selects the same mode as \fB\-\-auto\fP,
 but it doesn't automatically enable or disable the output.
 .IP "\fB\-\-pos\fP \fIx\fPx\fIy\fP"
 Position the output within the screen using pixel coordinates.
