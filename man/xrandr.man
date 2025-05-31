@@ -19,9 +19,10 @@
 .\" TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 .\" PERFORMANCE OF THIS SOFTWARE.
 .\"
-.TH XRANDR __appmansuffix__ __vendorversion__
+.TH XRANDR __appmansuffix__ 2025-04-15 __vendorversion__
 .SH NAME
-xrandr - adjust size, orientation, reflection of a screen (using RandR extension)
+xrandr - adjust size, orientation, reflection of a screen
+(using RandR extension)
 .SH SYNOPSIS
 .nf
 \fBxrandr\fP \
@@ -382,7 +383,6 @@ However, this is a software only modification,
 if your hardware has support to actually change the brightness,
 you will probably prefer to use
 .BR xbacklight (1).
-.PP
 .SH "RandR version 1.1 options"
 These options are available for X servers supporting RandR version 1.1 or
 older.
