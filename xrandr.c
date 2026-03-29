@@ -1069,6 +1069,12 @@ set_gamma_info(output_t *output)
 	return;
     }
     size = crtc_gamma->size;
+    if (size < 2) {
+	warning("Failed to get size of gamma for output %s\n",
+		output->output.string);
+	XRRFreeGamma(crtc_gamma);
+	return;
+    }
 
     /*
      * Here is a bit tricky because gamma is a whole curve for each
