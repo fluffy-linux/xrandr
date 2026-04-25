@@ -24,7 +24,7 @@
 project(
   'xrandr',
   'c',
-  version: '1.5.3',
+  version: '1.5.4',
   license: 'HPND-sell-variant',
   license_files: 'COPYING',
   meson_version: '>= 1.3.0',
